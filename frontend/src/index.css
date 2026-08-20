@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #020408;
+  --bg-surface: #0a0f1a;
+  --bg-elevated: #111827;
+  --border-subtle: #1f2937;
+  --border-glow: #06b6d4;
+  --accent-cyan: #06b6d4;
+  --accent-violet: #8b5cf6;
+  --accent-amber: #f59e0b;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #4b5563;
+  --glow-cyan: 0 0 20px rgba(6, 182, 212, 0.4);
+  --glow-violet: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+  }
+}
+
+@keyframes orbPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.orb-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orbPulse 10s ease-in-out infinite;
+}
+
+.orb-cyan {
+  width: 500px;
+  height: 500px;
+  top: -10%;
+  left: -5%;
+  background: rgba(6, 182, 212, 0.08);
+  animation-duration: 12s;
+}
+
+.orb-violet {
+  width: 450px;
+  height: 450px;
+  top: -5%;
+  right: -5%;
+  background: rgba(139, 92, 246, 0.08);
+  animation-duration: 10s;
+  animation-delay: 2s;
+}
+
+.orb-amber {
+  width: 400px;
+  height: 400px;
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(245, 158, 11, 0.04);
+  animation-duration: 8s;
+  animation-delay: 4s;
+}
+
+.shimmer-btn {
+  background-size: 200% 100%;
+  background-image: linear-gradient(
+    90deg,
+    rgba(6, 182, 212, 0.9) 0%,
+    rgba(139, 92, 246, 0.9) 25%,
+    rgba(6, 182, 212, 0.9) 50%,
+    rgba(139, 92, 246, 0.9) 75%,
+    rgba(6, 182, 212, 0.9) 100%
+  );
+  animation: shimmer 3s linear infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.sound-wave span {
+  display: inline-block;
+  width: 3px;
+  height: 12px;
+  margin: 0 1px;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+  animation: soundWave 0.6s ease-in-out infinite;
+}
+
+.sound-wave span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.sound-wave span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.sound-wave span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes soundWave {
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 14px;
+  }
+}
